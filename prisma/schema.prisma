@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ListingCategory {
+  BOOKING
+  SALE
+  RENT
+}
+
+enum ProjectStatus {
+  CURRENT
+  COMPLETED
+  SOLD_OUT
+}
+
+enum UnitType {
+  STUDIO
+  ONE_BED
+  TWO_BED
+  PENTHOUSE
+}
+
+enum UnitStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
+
+enum BookingStatus {
+  CONFIRMED
+  PENDING
+  CANCELLED
+}
+
+enum InquiryStatus {
+  NEW
+  IN_REVIEW
+  RESOLVED
+}
+
+model User {
+  id           String             @id @default(cuid())
+  name         String
+  email        String             @unique
+  phone        String?
+  passwordHash String
+  bookings     Booking[]
+  onboarding   OnboardingProfile?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model OnboardingProfile {
+  id                  String   @id @default(cuid())
+  userId              String?  @unique
+  user                User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guestKey            String?  @unique
+  fullName            String
+  email               String?
+  phone               String?
+  stayPurpose         String   @default("LEISURE")
+  preferredCities     String[]
+  preferredUnitType   UnitType @default(ONE_BED)
+  budgetPerNightMax   Int      @default(1200)
+  checkInPreference   String   @default("SMART_LOCK")
+  conciergeNeeds      String[]
+  preferredLanguage   String   @default("ar")
+  completed           Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Project {
+  id              String          @id @default(cuid())
+  slug            String          @unique
+  titleAr         String
+  titleEn         String
+  cityAr          String
+  cityEn          String
+  districtAr      String
+  districtEn      String
+  descriptionAr   String
+  descriptionEn   String
+  listingCategory ListingCategory @default(BOOKING)
+  status          ProjectStatus   @default(CURRENT)
+  badgeAr         String
+  badgeEn         String
+  imageUrl        String
+  buildingsCount  Int             @default(2)
+  totalUnits      Int             @default(24)
+  availableUnits  Int             @default(8)
+  areaSqm         Int             @default(4500)
+  featured        Boolean         @default(false)
+  sortOrder       Int             @default(0)
+  units           Unit[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([status, listingCategory])
+}
+
+model Unit {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  projectId     String?
+  project       Project?    @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  titleAr       String
+  titleEn       String
+  descriptionAr String
+  descriptionEn String
+  cityAr        String
+  cityEn        String
+  districtAr    String
+  districtEn    String
+  unitType      UnitType    @default(ONE_BED)
+  listingType   ListingCategory @default(BOOKING)
+  status        UnitStatus  @default(AVAILABLE)
+  pricePerNight Int
+  salePrice     Int?
+  currency      String      @default("SAR")
+  bedrooms      Int
+  bathrooms     Int
+  areaSqm       Int
+  maxGuests     Int         @default(4)
+  floor         Int         @default(3)
+  imageUrl      String
+  galleryUrls   String[]
+  amenitiesAr   String[]
+  amenitiesEn   String[]
+  rating        Float       @default(4.9)
+  isTopBooked   Boolean     @default(true)
+  sortOrder     Int         @default(0)
+  bookings      Booking[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([cityEn, unitType, status])
+  @@index([isTopBooked, listingType])
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  bookingCode     String        @unique
+  unitId          String
+  unit            Unit          @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  userId          String?
+  user            User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  guestName       String
+  guestEmail      String
+  guestPhone      String
+  checkIn         DateTime
+  checkOut        DateTime
+  nights          Int
+  adults          Int           @default(2)
+  children        Int           @default(0)
+  discountAmount  Int           @default(0)
+  cleaningFee     Int           @default(0)
+  paymentMethod   String        @default("PAY_AT_PROPERTY")
+  totalPrice      Int
+  status          BookingStatus @default(CONFIRMED)
+  specialRequests String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([unitId, checkIn, checkOut])
+  @@index([guestEmail])
+}
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}

@@ -3,6 +3,9 @@
 # dependencies
 /node_modules
 /.pnp
+/.agents
+/.claude
+/.windsurf
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -39,3 +42,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma   
