@@ -241,7 +241,6 @@ export function BookingModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-5">
-            {/* Unit Mini Summary */}
             <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-3">
               <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl">
                 <Image
@@ -268,7 +267,6 @@ export function BookingModal({
               </div>
             </div>
 
-            {/* Dates + Nights Stepper */}
             <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
@@ -390,7 +388,6 @@ export function BookingModal({
               </div>
             </div>
 
-            {/* Guest Info */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-bold text-slate-700">
@@ -454,7 +451,6 @@ export function BookingModal({
               </div>
             )}
 
-            {/* Price Breakdown & Submit */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#1E293B] p-4 text-white">
               <div className="space-y-0.5">
                 <p className="text-xs text-slate-300">

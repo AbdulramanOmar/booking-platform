@@ -70,7 +70,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setUser(meData?.user ?? null);
       setOnboarding(obData?.profile ?? null);
     } catch {
-      // Ignore network hiccup on initial hydrate
+      
     }
   }, []);
 

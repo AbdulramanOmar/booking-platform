@@ -65,7 +65,7 @@ export function BookingsPageClient() {
   const [loading, setLoading] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Inline reschedule state
+  
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editCheckIn, setEditCheckIn] = useState("");
   const [editCheckOut, setEditCheckOut] = useState("");
@@ -194,7 +194,6 @@ export function BookingsPageClient() {
         </Link>
       </div>
 
-      {/* Account Status Banner */}
       {user ? (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4">
           <div className="flex items-center gap-3">
@@ -263,7 +262,6 @@ export function BookingsPageClient() {
         </div>
       )}
 
-      {/* Lookup + Status Tabs */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <form
           onSubmit={(e) => {
@@ -320,7 +318,6 @@ export function BookingsPageClient() {
         </div>
       </div>
 
-      {/* Bookings List */}
       {loading ? (
         <div className="py-12 text-center text-sm font-semibold text-slate-500">
           {isAr ? "جاري تحميل الحجوزات..." : "Loading bookings..."}
@@ -505,7 +502,6 @@ export function BookingsPageClient() {
                 </div>
               </div>
 
-              {/* Inline Reschedule Panel */}
               {editingId === b.id && (
                 <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">

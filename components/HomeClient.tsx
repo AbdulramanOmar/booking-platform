@@ -76,52 +76,6 @@ export function HomeClient({ projects, units }: HomeClientProps) {
         isSearching={false}
       />
 
-      
-      {/* <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#1E3A8A] px-6 py-5 text-white shadow-md">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-blue-200 backdrop-blur-xs">
-              <SlidersHorizontal className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-sm sm:text-base font-bold text-white">
-                {onboarding?.completed
-                  ? isAr
-                    ? `أهلاً ${onboarding.fullName} — ملف تفضيلات الإيجار جاهز (${onboarding.preferredCities.join("، ")})`
-                    : `Welcome back, ${onboarding.fullName} — Rental profile active`
-                  : isAr
-                  ? "ابدأ إعداد إقامتك المخصص في 60 ثانية"
-                  : "Complete your 60-second stay onboarding"}
-              </h2>
-              <p className="text-xs text-blue-100/90 mt-0.5">
-                {onboarding?.completed
-                  ? isAr
-                    ? "يمكنك تعديل وجهاتك وتفضيلات الوصول في أي وقت."
-                    : "Update your preferred cities and concierge settings anytime."
-                  : isAr
-                  ? "اختر مدنك المفضلة وأسلوب الوصول لنرشّح لك شقق الإيجار الأنسب فوراً."
-                  : "Choose your preferred destinations and check-in style for curated rental suites."}
-              </p>
-            </div>
-          </div>
-
-          <Link
-            href="/onboarding"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-[#1E3A8A] shadow-sm hover:bg-blue-50 transition-colors shrink-0"
-          >
-            <span>
-              {onboarding?.completed
-                ? isAr
-                  ? "تعديل التفضيلات"
-                  : "Edit Preferences"
-                : isAr
-                ? "ابدأ الإعداد الآن"
-                : "Start Onboarding"}
-            </span>
-            {isAr ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
-          </Link>
-        </div>
-      </section> */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
@@ -243,7 +197,6 @@ export function HomeClient({ projects, units }: HomeClientProps) {
           ))}
         </div>
       </section>
-      {/* SECTION 3: Explore by Global Destination */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -297,10 +250,8 @@ export function HomeClient({ projects, units }: HomeClientProps) {
       </section>
 
 
-      {/* SECTION 5: Top Requested Rental Suites (6 Cards) */}
 
 
-      {/* SECTION 6 & 7: Rental Complexes & Fully Leased Portfolio */}
       <ProjectsSections
         locale={locale}
         currentProjects={currentProjects}
@@ -308,7 +259,6 @@ export function HomeClient({ projects, units }: HomeClientProps) {
         onFilterByProject={(projectId) => router.push(`/apartments?projectId=${projectId}`)}
       />
       
-      {/* SECTION 4: Flexible Rental Packages (Daily / Weekly -10% / Monthly -20%) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center max-w-2xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-1.5">
@@ -414,10 +364,8 @@ export function HomeClient({ projects, units }: HomeClientProps) {
         </div>
       </section>
 
-      {/* SECTION 8 & 9: Milestones Bento Grid & Why Choose Us */}
       <StatsAndWhyUs locale={locale} />
 
-      {/* SECTION 10: How Direct Rental Works in 3 Steps */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-1.5">
@@ -478,7 +426,6 @@ export function HomeClient({ projects, units }: HomeClientProps) {
         </div>
       </section>
 
-      {/* SECTION 11: Corporate & Long-Stay Concierge CTA Banner */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] p-8 sm:p-12 text-white shadow-xl">
           <div className="max-w-2xl space-y-2.5">

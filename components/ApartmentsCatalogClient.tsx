@@ -75,7 +75,7 @@ export function ApartmentsCatalogClient({
   const [bookingUnit, setBookingUnit] = useState<PublicUnit | null>(null);
 
   useEffect(() => {
-    // If dates or city came via query params, fetch live availability from Neon
+    
     if (
       initialFilters.city !== "ALL" ||
       initialFilters.unitType !== "ALL" ||
@@ -91,7 +91,7 @@ export function ApartmentsCatalogClient({
         guests: initialFilters.guests,
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, []);
 
   async function runFilterQuery(paramsObj: {
@@ -155,7 +155,6 @@ export function ApartmentsCatalogClient({
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
-      {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-2">
@@ -201,7 +200,6 @@ export function ApartmentsCatalogClient({
         )}
       </div>
 
-      {/* Filter Bar */}
       <form
         onSubmit={handleApply}
         className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4"
@@ -346,7 +344,6 @@ export function ApartmentsCatalogClient({
         </div>
       </form>
 
-      {/* Results Count */}
       <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
         <span>
           {isAr
@@ -355,7 +352,6 @@ export function ApartmentsCatalogClient({
         </span>
       </div>
 
-      {/* Grid */}
       {displayed.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-base font-semibold text-slate-600">{t.units.noResults}</p>

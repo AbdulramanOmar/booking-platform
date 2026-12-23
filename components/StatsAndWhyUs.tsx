@@ -15,10 +15,8 @@ export function StatsAndWhyUs({ locale }: StatsAndWhyUsProps) {
 
   return (
     <>
-      {/* SECTION 5: STATS & ACHIEVEMENTS BENTO GRID */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Narrative & Key Metrics */}
           <div className="lg:col-span-5 space-y-6">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-2">
@@ -62,7 +60,6 @@ export function StatsAndWhyUs({ locale }: StatsAndWhyUsProps) {
             </div>
           </div>
 
-          {/* 2x2 Architectural Photo Bento Grid */}
           <div className="lg:col-span-7 grid grid-cols-2 gap-4">
             <div className="relative h-48 sm:h-56 overflow-hidden rounded-2xl shadow-md">
               <Image
@@ -143,7 +140,6 @@ export function StatsAndWhyUs({ locale }: StatsAndWhyUsProps) {
         </div>
       </section>
 
-      {/* SECTION 6: WHY CHOOSE US (4 Feature Cards) */}
       <section id="why-us" className="bg-white border-y border-slate-200/70 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12">

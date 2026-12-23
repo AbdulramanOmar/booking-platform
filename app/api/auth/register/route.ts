@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Attach any prior guest bookings made with this email to the new account
+    
     await prisma.booking.updateMany({
       where: { guestEmail: normalizedEmail, userId: null },
       data: { userId: user.id },

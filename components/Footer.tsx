@@ -21,7 +21,6 @@ export function Footer() {
     <footer className="border-t border-slate-200 bg-white mt-auto">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Brand Statement */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E293B] text-white font-bold">
@@ -37,7 +36,6 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Services */}
           <div className="md:col-span-3">
             <h4 className="text-sm font-bold text-slate-900 mb-4">
               {t.footer.servicesTitle}
@@ -53,7 +51,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Quick Links */}
           <div className="md:col-span-2">
             <h4 className="text-sm font-bold text-slate-900 mb-4">
               {t.footer.quickLinksTitle}
@@ -69,7 +66,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Direct Contact */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-sm font-bold text-slate-900 mb-4">
               {t.footer.contactTitle}
@@ -90,7 +86,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Copyright Bar */}
       <div className="bg-[#1E293B] text-slate-300">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-5">

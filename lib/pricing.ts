@@ -7,9 +7,7 @@ export interface StayPriceBreakdown {
   totalPrice: number;
 }
 
-/**
- * Returns local YYYY-MM-DD for today (timezone-safe for date inputs).
- */
+
 export function getTodayIso(): string {
   const now = new Date();
   const year = now.getFullYear();
@@ -18,9 +16,6 @@ export function getTodayIso(): string {
   return `${year}-${month}-${day}`;
 }
 
-/**
- * Returns dynamic future default stay dates (tomorrow + defaultNights).
- */
 export function getDefaultStayDates(defaultNights = 4): {
   today: string;
   checkIn: string;
@@ -81,11 +76,9 @@ export function calculateStayBreakdown(
   const safeNights = Math.max(0, nights);
   const baseSubtotal = safeNights * pricePerNight;
 
-  // Weekly 10% discount (7-29 nights), Monthly 20% discount (30+ nights)
   const discountPercent = safeNights >= 30 ? 20 : safeNights >= 7 ? 10 : 0;
   const discountAmount = Math.round((baseSubtotal * discountPercent) / 100);
 
-  // Hotel preparation/cleaning fee waived on 7+ nights stays
   const cleaningFee = safeNights === 0 ? 0 : safeNights >= 7 ? 0 : 120;
   const totalPrice = Math.max(0, baseSubtotal - discountAmount + cleaningFee);
 

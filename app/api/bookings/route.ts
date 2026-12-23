@@ -173,7 +173,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Strict guard: never allow booking in the past
     if (checkInDate < todayDate) {
       return NextResponse.json(
         {
@@ -218,7 +217,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Check overlapping active bookings in Neon
     const conflict = await prisma.booking.findFirst({
       where: {
         unitId,
@@ -291,7 +289,6 @@ export async function POST(request: NextRequest) {
 
     const res = NextResponse.json({ booking }, { status: 201 });
 
-    // Also persist booking code in a browser cookie so guests without an account see their own bookings automatically
     const existingRaw = request.cookies.get(GUEST_BOOKINGS_COOKIE)?.value || "";
     const updatedCodes = [
       booking.bookingCode,
@@ -350,7 +347,6 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ booking: updated });
     }
 
-    // Allow modifying dates of an existing confirmed booking
     if (checkIn && checkOut) {
       const checkInDate = parseUtcDateOnly(checkIn);
       const checkOutDate = parseUtcDateOnly(checkOut);

@@ -167,7 +167,6 @@ export function OnboardingWizard() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#1D4ED8] shadow-xs mb-4">
           <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -187,7 +186,6 @@ export function OnboardingWizard() {
         </p>
       </div>
 
-      {/* Step Indicator */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stepsMeta.map((item) => {
           const active = step === item.num;
@@ -226,9 +224,7 @@ export function OnboardingWizard() {
         })}
       </div>
 
-      {/* Main Card */}
       <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-sm">
-        {/* STEP 1 */}
         {step === 1 && (
           <div className="space-y-8">
             <div>
@@ -356,7 +352,6 @@ export function OnboardingWizard() {
           </div>
         )}
 
-        {/* STEP 2 */}
         {step === 2 && (
           <div className="space-y-8">
             <div>
@@ -464,7 +459,6 @@ export function OnboardingWizard() {
           </div>
         )}
 
-        {/* STEP 3 */}
         {step === 3 && (
           <div className="space-y-8">
             <div>
@@ -563,7 +557,6 @@ export function OnboardingWizard() {
           </div>
         )}
 
-        {/* STEP 4: CURATED MATCHES */}
         {step === 4 && (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
@@ -637,7 +630,6 @@ export function OnboardingWizard() {
           </div>
         )}
 
-        {/* Footer Controls */}
         {step < 4 && (
           <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-6">
             <button

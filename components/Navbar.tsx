@@ -36,7 +36,6 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/85 shadow-[0_1px_12px_rgba(15,23,42,0.03)]">
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 group focus:outline-none"
@@ -68,7 +67,6 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Center Desktop Links (xl+ to prevent crowding on smaller laptops) */}
         <nav className="hidden xl:flex items-center gap-6">
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -91,7 +89,6 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right/Left Actions (clean, non-overlapping) */}
         <div className="hidden xl:flex shrink-0 items-center gap-2.5">
           <Link
             href="/bookings"
@@ -151,7 +148,6 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Tablet & Mobile Controls (< xl) */}
         <div className="flex xl:hidden items-center gap-2 shrink-0">
           <Link
             href="/apartments"
@@ -177,7 +173,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Tablet & Mobile Drawer */}
       {mobileOpen && (
         <div className="xl:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-3 shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">

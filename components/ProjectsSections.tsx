@@ -40,7 +40,6 @@ export function ProjectsSections({
 
   return (
     <>
-      {/* SECTION 2: CURRENT PROJECTS (المشاريع الحالية) */}
       <section id="projects" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
           <div>
@@ -54,7 +53,6 @@ export function ProjectsSections({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Filter Pills */}
             <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white p-1 shadow-xs">
               {(["ALL", "BOOKING", "RENT"] as const).map((cat) => (
                 <button
@@ -81,7 +79,6 @@ export function ProjectsSections({
           </div>
         </div>
 
-        {/* 3-Column Current Projects Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCurrent.map((project) => (
             <div
@@ -98,7 +95,6 @@ export function ProjectsSections({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/10" />
 
-              {/* Top Badge */}
               <div className="absolute top-4 inset-x-4 flex items-center justify-between">
                 <span
                   className={`rounded-full px-3.5 py-1 text-xs font-bold shadow-sm ${badgeTone(
@@ -112,7 +108,6 @@ export function ProjectsSections({
                 </span>
               </div>
 
-              {/* Bottom Info & Floating Action Button */}
               <div className="absolute bottom-4 inset-x-4 flex items-end justify-between gap-3">
                 <div>
                   <h3 className="text-lg font-extrabold text-white">
@@ -141,7 +136,6 @@ export function ProjectsSections({
         </div>
       </section>
 
-      {/* SECTION 4: FULLY LEASED DEVELOPMENTS */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
           <div>
@@ -223,7 +217,6 @@ export function ProjectsSections({
         </div>
       </section>
 
-      {/* Project Quick Preview Modal */}
       {selectedProject && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"

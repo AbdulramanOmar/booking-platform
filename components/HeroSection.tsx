@@ -104,7 +104,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
 
   return (
     <section id="hero" className="relative w-full bg-[#F1F5F9] pb-16 sm:pb-20">
-      {/* Main Hero Image Frame */}
       <div className="relative mx-auto max-w-[1440px] px-0 sm:px-4 lg:px-6 pt-0 sm:pt-3">
         <div className="relative h-[500px] sm:h-[540px] lg:h-[570px] w-full overflow-hidden sm:rounded-3xl shadow-xl">
           <Image
@@ -116,7 +115,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
             className="object-cover object-center"
           />
 
-          {/* Directional scrim matching Image 1 so right/start copy has crisp contrast while keeping bright living space visible */}
           <div
             className={`absolute inset-0 ${
               isRtl
@@ -125,28 +123,23 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
             }`}
           />
 
-          {/* Hero Text Container */}
           <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 sm:px-10 lg:px-14 pb-12">
             <div className="max-w-2xl space-y-5">
-              {/* Green-tinted translucent pill badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-950/45 px-4 py-1.5 text-xs sm:text-sm font-semibold text-emerald-200 backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>{t.hero.badge}</span>
               </div>
 
-              {/* Bold Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.18]">
                 {t.hero.titleLine1}
                 <br />
                 {t.hero.titleLine2}
               </h1>
 
-              {/* Subheadline */}
               <p className="max-w-xl text-sm sm:text-[17px] leading-relaxed text-slate-200/95 font-normal">
                 {t.hero.subtitle}
               </p>
 
-              {/* 3 Trust Features */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-slate-100">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-emerald-400" />
@@ -165,7 +158,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
           </div>
         </div>
 
-        {/* Floating Overlapping Search Bar */}
         <div
           ref={barRef}
           className="relative z-30 mx-auto -mt-14 max-w-6xl px-4 sm:px-6"
@@ -175,7 +167,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
             className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-[0_22px_55px_rgba(15,23,42,0.16)]"
           >
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
-              {/* Destination / City */}
               <div className="md:col-span-4">
                 <label className="mb-1.5 block text-xs font-bold text-slate-700">
                   {t.hero.search.cityLabel}
@@ -197,7 +188,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
                 </div>
               </div>
 
-              {/* Dates */}
               <div className="relative md:col-span-3">
                 <label className="mb-1.5 block text-xs font-bold text-slate-700">
                   {t.hero.search.datesLabel}
@@ -296,7 +286,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
                 )}
               </div>
 
-              {/* Guests */}
               <div className="relative md:col-span-2">
                 <label className="mb-1.5 block text-xs font-bold text-slate-700">
                   {t.hero.search.guestsLabel}
@@ -366,7 +355,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
                 )}
               </div>
 
-              {/* Suite Type */}
               <div className="md:col-span-2">
                 <label className="mb-1.5 block text-xs font-bold text-slate-700">
                   {t.hero.search.typeLabel}
@@ -387,7 +375,6 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
                 </div>
               </div>
 
-              {/* Search CTA */}
               <div className="md:col-span-1">
                 <button
                   type="submit"

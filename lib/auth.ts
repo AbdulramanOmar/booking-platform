@@ -33,7 +33,7 @@ export interface SessionPayload {
 export function signSessionToken(payload: Omit<SessionPayload, "exp">): string {
   const fullPayload: SessionPayload = {
     ...payload,
-    exp: Date.now() + 1000 * 60 * 60 * 24 * 14, // 14 days
+    exp: Date.now() + 1000 * 60 * 60 * 24 * 14,
   };
   const encoded = Buffer.from(JSON.stringify(fullPayload)).toString("base64url");
   const signature = crypto

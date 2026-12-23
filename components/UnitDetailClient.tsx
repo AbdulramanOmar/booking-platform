@@ -105,7 +105,7 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
 
   const breakdown = calculateStayBreakdown(unit.pricePerNight, nights);
 
-  // Check if selected window overlaps an active reservation from Neon
+  
   const hasDateConflict = (() => {
     const start = new Date(`${checkIn}T00:00:00Z`).getTime();
     const end = new Date(`${checkOut}T00:00:00Z`).getTime();
@@ -166,7 +166,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-      {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
         <Link href="/apartments" className="inline-flex items-center gap-1 hover:text-[#1D4ED8]">
           {isAr ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
@@ -177,9 +176,7 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Main Details */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Gallery */}
           <div className="space-y-3">
             <div className="relative h-[320px] sm:h-[420px] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
               <Image
@@ -215,7 +212,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
             )}
           </div>
 
-          {/* Overview & Specs */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8]">
@@ -241,7 +237,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
               {isAr ? unit.descriptionAr : unit.descriptionEn}
             </p>
 
-            {/* Specs Grid */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               {[
                 { icon: BedDouble, val: unit.bedrooms, label: isAr ? "غرف نوم" : "Beds" },
@@ -264,7 +259,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
               })}
             </div>
 
-            {/* Amenities */}
             <div>
               <h2 className="text-sm font-bold text-slate-900 mb-3">
                 {isAr ? "المرافق والخدمات المشمولة" : "Included Amenities & Services"}
@@ -283,7 +277,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
             </div>
           </div>
 
-          {/* Stay Policies, Times & Reserved Dates */}
           <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               {isAr ? "تفاصيل الإقامة، المواعيد وسياسة الإلغاء" : "Stay Policies, Check-in & Cancellation"}
@@ -330,7 +323,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
               </div>
             </div>
 
-            {/* Active Booked Ranges from Neon */}
             {unit.bookings && unit.bookings.length > 0 && (
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
                 <p className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
@@ -352,7 +344,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
           </div>
         </div>
 
-        {/* Right / Interactive Direct Booking Sidebar */}
         <div className="lg:col-span-5">
           <div className="sticky top-24 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
             <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">
@@ -425,7 +416,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
               </div>
             ) : (
               <form onSubmit={handleBook} className="mt-5 space-y-4">
-                {/* Check-in + Nights Stepper */}
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
@@ -456,7 +446,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
                     </div>
                   </div>
 
-                  {/* Interactive Nights Stepper */}
                   <div className="flex items-center justify-between border-t border-slate-200/70 pt-3">
                     <div>
                       <p className="text-xs font-bold text-slate-800">
@@ -487,7 +476,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
                     </div>
                   </div>
 
-                  {/* Quick Night Presets */}
                   <div className="flex flex-wrap gap-1.5">
                     {NIGHT_PRESETS.map((preset) => (
                       <button
@@ -517,7 +505,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
                   </div>
                 )}
 
-                {/* Guests */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="mb-1 block text-xs font-bold text-slate-700">
@@ -547,7 +534,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
                   </div>
                 </div>
 
-                {/* Guest Details */}
                 <div className="space-y-3">
                   <input
                     type="text"
@@ -578,7 +564,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
                   </div>
                 </div>
 
-                {/* Payment Method */}
                 <div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-slate-700">
                     <CreditCard className="h-3.5 w-3.5 text-[#1D4ED8]" />
@@ -619,7 +604,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
                   </p>
                 )}
 
-                {/* Transparent Price Breakdown */}
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs sm:text-sm">
                   <div className="flex items-center justify-between text-slate-600">
                     <span>
@@ -705,7 +689,6 @@ export function UnitDetailClient({ unit }: { unit: PublicUnitDetail }) {
         </div>
       </div>
 
-      {/* Floating Refined WhatsApp Concierge Pill */}
       <a
         href={whatsappUrl}
         target="_blank"

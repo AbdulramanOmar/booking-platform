@@ -32,7 +32,6 @@ export function DestinationsClient({ projects, units }: DestinationsClientProps)
 
   return (
     <div className="space-y-6">
-      {/* Destinations Overview */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-4">
         <div className="max-w-2xl mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-2">
