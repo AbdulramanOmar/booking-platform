@@ -76,8 +76,8 @@ export function HomeClient({ projects, units }: HomeClientProps) {
         isSearching={false}
       />
 
-      {/* SECTION 2: Integrated Onboarding Callout Strip */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-8">
+      
+      {/* <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#1E3A8A] px-6 py-5 text-white shadow-md">
           <div className="flex items-start sm:items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-blue-200 backdrop-blur-xs">
@@ -121,63 +121,7 @@ export function HomeClient({ projects, units }: HomeClientProps) {
             {isAr ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
           </Link>
         </div>
-      </section>
-
-      {/* SECTION 3: Explore by Global Destination */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-1.5">
-              <span className="h-1.5 w-5 rounded-full bg-[#1D4ED8]" />
-              <span>+ {isAr ? "وجهاتنا العالمية" : "Global Destinations"}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              {isAr ? "استكشف شقق الإيجار حسب المدينة" : "Browse Rental Suites by City"}
-            </h2>
-          </div>
-          <Link
-            href="/destinations"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1D4ED8] hover:text-[#1E40AF]"
-          >
-            <span>{isAr ? "عرض جميع الوجهات" : "All Destinations"}</span>
-            {isAr ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {CITY_SHOWCASE.map((city) => {
-            const count = units.filter((u) => u.cityEn === city.key).length;
-            return (
-              <Link
-                key={city.key}
-                href={`/apartments?city=${city.key}`}
-                className="group relative h-72 sm:h-80 lg:h-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
-              >
-                <Image
-                  src={city.img}
-                  alt={isAr ? city.ar : city.en}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 16vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
-                <div className="absolute top-3.5 right-3.5 rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white">
-                  {count} {isAr ? "وحدات" : "suites"}
-                </div>
-                <div className="absolute bottom-4 inset-x-3.5 text-white">
-                  <p className="text-base font-bold">{isAr ? city.ar : city.en}</p>
-                  <p className="mt-0.5 text-xs text-slate-200/95 line-clamp-1">
-                    {isAr ? city.subAr : city.subEn}
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-
-      {/* SECTION 5: Top Requested Rental Suites (6 Cards) */}
+      </section> */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
@@ -299,6 +243,62 @@ export function HomeClient({ projects, units }: HomeClientProps) {
           ))}
         </div>
       </section>
+      {/* SECTION 3: Explore by Global Destination */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1D4ED8] mb-1.5">
+              <span className="h-1.5 w-5 rounded-full bg-[#1D4ED8]" />
+              <span>+ {isAr ? "وجهاتنا العالمية" : "Global Destinations"}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+              {isAr ? "استكشف شقق الإيجار حسب المدينة" : "Browse Rental Suites by City"}
+            </h2>
+          </div>
+          <Link
+            href="/destinations"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1D4ED8] hover:text-[#1E40AF]"
+          >
+            <span>{isAr ? "عرض جميع الوجهات" : "All Destinations"}</span>
+            {isAr ? <ArrowUpLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {CITY_SHOWCASE.map((city) => {
+            const count = units.filter((u) => u.cityEn === city.key).length;
+            return (
+              <Link
+                key={city.key}
+                href={`/apartments?city=${city.key}`}
+                className="group relative h-72 sm:h-80 lg:h-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+              >
+                <Image
+                  src={city.img}
+                  alt={isAr ? city.ar : city.en}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 16vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+                <div className="absolute top-3.5 right-3.5 rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-white">
+                  {count} {isAr ? "وحدات" : "suites"}
+                </div>
+                <div className="absolute bottom-4 inset-x-3.5 text-white">
+                  <p className="text-base font-bold">{isAr ? city.ar : city.en}</p>
+                  <p className="mt-0.5 text-xs text-slate-200/95 line-clamp-1">
+                    {isAr ? city.subAr : city.subEn}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+
+      {/* SECTION 5: Top Requested Rental Suites (6 Cards) */}
+
 
       {/* SECTION 6 & 7: Rental Complexes & Fully Leased Portfolio */}
       <ProjectsSections

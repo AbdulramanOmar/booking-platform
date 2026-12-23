@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# منصة الإقامات والحجوزات
 
-## Getting Started
+تطبيق ويب لإدارة واستعراض المشاريع والوحدات السكنية، وإتمام الحجوزات والتواصل مع العملاء. بُني باستخدام **Next.js** للواجهة الأمامية وواجهات الخادم في المشروع نفسه، و**Prisma ORM 7** للتعامل مع قاعدة بيانات PostgreSQL.
 
-First, run the development server:
+## كيف يجمع المشروع الواجهة والخادم؟
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+لا يعتمد المشروع على خادم خلفي منفصل؛ يوفر Next.js تشغيل واجهة المستخدم وعمليات الخادم ضمن تطبيق واحد باستخدام **App Router**:
+
+- ملفات `app/**/page.tsx` تنشئ الصفحات وتجهز البيانات على الخادم. مثلًا، صفحة الشقق تستدعي `getCachedUnits()` ثم تمرر النتائج إلى مكوّن الواجهة.
+- المكونات التفاعلية، مثل مكونات الحجز والتصفية، تستخدم `"use client"` عند الحاجة إلى الحالة أو معالجات أحداث المتصفح.
+- ملفات `app/api/**/route.ts` هي واجهات الخادم (Route Handlers). تستقبل طلبات HTTP، وتتحقق من البيانات، وتستخدم Prisma للقراءة والكتابة، ثم تعيد استجابة JSON.
+- `lib/data.ts` يجمع استعلامات المشاريع والوحدات المستخدمة في العرض، مع تفعيل التخزين المؤقت وإبطال ذاكرة الوحدات بعد تغييرات الحجوزات.
+
+على سبيل المثال، عند إنشاء حجز، يرسل مكوّن الواجهة طلبًا إلى `/api/bookings`. يتحقق Route Handler من التواريخ والوحدة وتعارض المواعيد، ثم يحفظ الحجز باستخدام Prisma ويرجع النتيجة للواجهة.
+
+## التقنيات
+
+- Next.js 16 وReact 19 وTypeScript.
+- Prisma ORM 7 مع PostgreSQL، باستخدام `@prisma/adapter-pg`.
+- Tailwind CSS 4 وLucide React.
+
+## متطلبات التشغيل
+
+- Node.js بإصدار متوافق مع Next.js 16.
+- قاعدة بيانات PostgreSQL متاحة للتطبيق.
+- npm.
+
+## الإعداد والتشغيل
+
+1. ثبّت الحزم:
+
+   ```bash
+   npm install
+   ```
+
+2. أنشئ ملف `.env` في جذر المشروع، وأضف رابط اتصال PostgreSQL:
+
+   ```env
+   DB_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+   ```
+
+   يدعم المشروع `DB_URL`، وإذا لم يكن موجودًا يستخدم `DATABASE_URL` بدلًا منه. استبدل القيم بمعلومات قاعدة بياناتك، ولا ترفع ملف `.env` أو بيانات الاتصال إلى Git.
+
+3. أنشئ قاعدة البيانات وحدّث مخططها عبر Prisma:
+
+   ```bash
+   npx prisma migrate dev --name init
+   npx prisma generate
+   ```
+
+   بعد أي تعديل على `prisma/schema.prisma`، أنشئ migration باسم يوضح التغيير ثم ولّد Prisma Client مجددًا:
+
+   ```bash
+   npx prisma migrate dev --name describe_your_change
+   npx prisma generate
+   ```
+
+4. لتعبئة قاعدة البيانات ببيانات تجريبية، شغّل:
+
+   ```bash
+   npx prisma db seed
+   ```
+
+   **تنبيه:** `prisma/seed.ts` يحذف بيانات الحجوزات والوحدات والمشاريع والاستفسارات والمستخدمين الموجودة قبل إدخال بيانات التجربة. لا تشغّله على قاعدة بيانات تحتوي بيانات تريد الاحتفاظ بها.
+
+5. شغّل التطبيق محليًا:
+
+   ```bash
+   npm run dev
+   ```
+
+   افتح [http://localhost:3000](http://localhost:3000).
+
+## استخدام Prisma في المشروع
+
+- تعريف الجداول والعلاقات والأنواع موجود في `prisma/schema.prisma`.
+- إعداد Prisma CLI ومصدر قاعدة البيانات موجود في `prisma.config.ts`.
+- عميل Prisma يُنشأ في `lib/prisma.ts` باستخدام PostgreSQL adapter، ويُعاد استخدامه أثناء التطوير لتجنب إنشاء اتصالات متعددة مع إعادة تحميل الملفات.
+- يُولّد Prisma Client في `src/generated/prisma` بحسب إعداد الـ generator في المخطط.
+- تُستخدم الاستعلامات من ملفات الخادم فقط، مثل `lib/data.ts` وملفات `app/api/**/route.ts`، ولا ينبغي استيراد عميل قاعدة البيانات مباشرةً إلى مكونات المتصفح.
+
+تشمل النماذج الأساسية:
+
+| النموذج | الاستخدام |
+| --- | --- |
+| `User` | حسابات المستخدمين وعلاقتها بالحجوزات وملف الإعداد الأولي |
+| `Project` | المشاريع ومعلوماتها وحالتها |
+| `Unit` | الوحدات السكنية وخصائصها وأسعارها |
+| `Booking` | الحجوزات والتواريخ والأسعار وحالة الحجز |
+| `Inquiry` | استفسارات العملاء |
+| `OnboardingProfile` | تفضيلات العميل أثناء الإعداد الأولي |
+
+## تنظيم المجلدات
+
+```text
+app/                  صفحات الموقع وواجهات API
+components/           مكونات الواجهة، بما فيها المكونات التفاعلية
+lib/                  الوصول إلى البيانات وPrisma والمصادقة والمساعدات
+prisma/schema.prisma  مخطط قاعدة البيانات
+prisma/seed.ts        بيانات تجريبية لقاعدة البيانات
+src/generated/prisma/ Prisma Client المولّد
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+واجهات API الحالية تشمل تسجيل الدخول وإنشاء الحساب، والحجوزات، والمشاريع، والوحدات، والاستفسارات، والإعداد الأولي، ضمن `app/api/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## أوامر المشروع
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev       # تشغيل بيئة التطوير
+npm run lint      # فحص ESLint
+npm run build     # إنشاء نسخة الإنتاج
+npm run start     # تشغيل نسخة الإنتاج بعد البناء
+```
