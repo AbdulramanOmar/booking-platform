@@ -75,24 +75,44 @@ export function ApartmentsCatalogClient({
   const [bookingUnit, setBookingUnit] = useState<PublicUnit | null>(null);
 
   useEffect(() => {
-    
+    const {
+      city: initCity,
+      unitType: initType,
+      category: initCat,
+      checkIn: initIn,
+      checkOut: initOut,
+      guests: initGuests,
+    } = initialFilters;
+
     if (
-      initialFilters.city !== "ALL" ||
-      initialFilters.unitType !== "ALL" ||
-      (initialFilters.checkIn && initialFilters.checkOut) ||
-      initialFilters.guests > 0
+      initCity !== "ALL" ||
+      initType !== "ALL" ||
+      (initIn && initOut) ||
+      initGuests > 0
     ) {
-      runFilterQuery({
-        city: initialFilters.city,
-        unitType: initialFilters.unitType,
-        category: initialFilters.category,
-        checkIn: initialFilters.checkIn,
-        checkOut: initialFilters.checkOut,
-        guests: initialFilters.guests,
-      });
+      let active = true;
+      const sp = new URLSearchParams();
+      if (initCity !== "ALL") sp.set("city", initCity);
+      if (initType !== "ALL") sp.set("unitType", initType);
+      if (initCat !== "ALL") sp.set("category", initCat);
+      if (initGuests > 0) sp.set("guests", String(initGuests));
+      if (initIn && initOut) {
+        sp.set("checkIn", initIn);
+        sp.set("checkOut", initOut);
+      }
+      fetch(`/api/units?${sp.toString()}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (active && Array.isArray(data.units)) {
+            setUnits(data.units);
+          }
+        })
+        .catch(() => {});
+      return () => {
+        active = false;
+      };
     }
-    
-  }, []);
+  }, [initialFilters]);
 
   async function runFilterQuery(paramsObj: {
     city: string;

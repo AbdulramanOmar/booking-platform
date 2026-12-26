@@ -11,7 +11,6 @@ import {
   Maximize2,
   Star,
   CalendarCheck,
-  SlidersHorizontal,
   ArrowUpLeft,
   ArrowUpRight,
   Clock,
@@ -49,7 +48,7 @@ const CITY_SHOWCASE = [
 
 export function HomeClient({ projects, units }: HomeClientProps) {
   const router = useRouter();
-  const { locale, user, onboarding } = usePlatform();
+  const { locale, user } = usePlatform();
   const t = copy[locale];
   const isAr = locale === "ar";
   const [bookingUnit, setBookingUnit] = useState<PublicUnit | null>(null);

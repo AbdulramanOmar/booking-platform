@@ -171,6 +171,12 @@ export async function POST(request: NextRequest) {
       path: "/",
       maxAge: 60 * 60 * 24 * 90,
     });
+    res.cookies.set("premium_has_ob", "1", {
+      httpOnly: false,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 90,
+    });
 
     return res;
   } catch (error) {

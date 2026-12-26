@@ -76,14 +76,19 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      fetch("/api/auth/me").then((r) => r.json()),
-      fetch("/api/onboarding").then((r) => r.json()),
-    ])
-      .then(([meData, obData]) => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((meData) => {
         if (!active) return;
         setUser(meData?.user ?? null);
-        setOnboarding(obData?.profile ?? null);
+        // Only fetch onboarding profile if user is signed in or has a guest profile cookie hint
+        if (meData?.user || document.cookie.includes("premium_has_ob=1")) {
+          return fetch("/api/onboarding")
+            .then((r) => r.json())
+            .then((obData) => {
+              if (active) setOnboarding(obData?.profile ?? null);
+            });
+        }
       })
       .catch(() => {});
     return () => {

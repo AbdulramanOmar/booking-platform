@@ -105,12 +105,13 @@ export function HeroSection({ locale, onSearch, isSearching }: HeroSectionProps)
   return (
     <section id="hero" className="relative w-full bg-[#F1F5F9] pb-16 sm:pb-20">
       <div className="relative mx-auto max-w-[1440px] px-0 sm:px-4 lg:px-6 pt-0 sm:pt-3">
-        <div className="relative h-[500px] sm:h-[540px] lg:h-[570px] w-full overflow-hidden sm:rounded-3xl shadow-xl">
+        <div className="relative h-[500px] sm:h-[540px] lg:h-[570px] w-full overflow-hidden sm:rounded-3xl bg-slate-900 shadow-xl">
           <Image
             src="/images/hero-apartment.jpg"
             alt={t.brandName}
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center"
           />
