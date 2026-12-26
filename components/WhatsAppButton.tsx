@@ -22,5 +22,14 @@ export function buildPropertyWhatsAppUrl(params: {
     params.locale === "ar"
       ? `مرحباً فريق بريميوم للشقق الفندقية، أرغب بالاستفسار / الحجز المباشر لوحدة: ${params.title} (${params.city}) - السعر ${params.pricePerNight} ريال/ليلة.`
       : `Hello Premium Stays Concierge, I would like to inquire/book: ${params.title} (${params.city}) - ${params.pricePerNight} SAR/night.`;
-  return `https:
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+}
+
+export function buildGeneralWhatsAppUrl(locale: "ar" | "en") {
+  const phone = "966115864756";
+  const text =
+    locale === "ar"
+      ? "مرحباً فريق بريميوم للشقق الفندقية، أود الاستفسار عن الإيجار المباشر أو عقود الشركات."
+      : "Hello Premium Stays Concierge, I would like to inquire about direct rentals or corporate stays.";
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
